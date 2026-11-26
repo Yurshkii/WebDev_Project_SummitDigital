@@ -278,3 +278,98 @@ nav a:focus-visibile{
     border-left: 6px solid #ffffff;
     padding-left: 15px;
 }
+
+/* ===== TASK 1: CSS TECHNIQUES ===== */
+
+/* Flexbot: list items become cards */
+main ul.card-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    margin: 25px 0;
+    background-color: transparent;
+    border-left: none;
+    box-shadow: none;
+}
+
+main ul.card-list li{
+    flex: 1 1 200px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    color: #123b5d;
+    padding: 20px;
+    margin: 0;
+    border-left: 5px solid #3b82a0;
+    border-radius: 10px;
+    box-shadow:0 4px 12 rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect on cards*/
+main ul.card-list li:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Button: hover effect and colour transition */
+.button-row{
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.btn{
+    display: inline-block; 
+    background-color: #102a43;
+    color: #ffffff;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn:hover{
+    background-color: #f4b183;
+    color: #102a43;
+    transform: scale(1.05);
+}
+
+/* Animations: content fades in or load */
+@keyframes fadeInUp{
+    from {opacity: 0; transform: translateY(30px);}
+    to { opacity: 1; transform: translateY(0); }
+}
+
+main{
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* ===== TASK 2: MEDIA QUERIES ===== */
+
+/*Mobile: under 600px */
+@media (max-width: 599px) {
+    nav{
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+    .home-page main,
+    .about-page main{
+        margin: 20px 12px;
+        padding: 20px;
+    }
+    h1{ font-size: 30px; }
+    h2{ font-size: 24px; }
+    .home-page img:first-of-type{ height: 250px; }
+    main ul.card-list li { flex: 1 1 100%; }
+}
+
+/*Desktop: over 1024px */
+@media (min-width: 1025px){
+    main ul.card-list li { flex: 1 1 calc(33.333% - 20px); }
+}
